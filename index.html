@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>報告者準備指南｜臨床推理討論會</title>
+<meta name="description" content="給 PGY 報告者：怎麼挑 case、怎麼填模板、報告當天要做什麼。公版模板與範例在頁面最下方。">
+<style>
+:root{
+  --paper:#ffffff;
+  --sorter:#eef2f1;
+  --ink:#1d2b28;
+  --muted:#566964;
+  --rule:#d7e0dd;
+  --teal:#157a6e;
+  --teal-deep:#0e5a50;
+  --mist:#e6f1ee;
+  --red:#b83227;
+  --red-mist:#fbeceb;
+  --sans:"Segoe UI","Helvetica Neue",Arial,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  --bar:0px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 var(--sans);-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+a{color:var(--teal-deep);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:3px}
+p{margin:0 0 1em}
+ul,ol{margin:0 0 1em;padding-left:1.3em}
+li{margin:.25em 0}
+strong{font-weight:700}
+[hidden]{display:none!important}
+
+/* ── 版面 ── */
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:72px;align-items:start}
+main{min-width:0;max-width:720px}
+
+/* ── 目錄（桌機左側） ── */
+.rail{position:sticky;top:0;padding:40px 0;font-size:14px;line-height:1.5;max-height:100vh;overflow:auto}
+.rail .name{font-weight:800;font-size:15px;margin-bottom:14px}
+.toc{list-style:none;margin:0;padding:0;border-left:1.5px solid var(--rule)}
+.toc li{margin:0}
+.toc a{display:flex;gap:10px;padding:6px 0 6px 14px;margin-left:-1.5px;border-left:1.5px solid transparent;color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--ink)}
+.toc a .k{flex:0 0 1em;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+.toc a.on{color:var(--ink);font-weight:700;border-left-color:var(--teal)}
+.toc .last{margin-top:10px}
+.toc .last a{color:var(--teal-deep);font-weight:700}
+
+/* ── 手機上方列 ── */
+.topbar{display:none}
+
+/* ── 開頭 ── */
+.hero{padding:76px 0 8px}
+.kicker{color:var(--teal);font-weight:700;font-size:15px;margin-bottom:10px}
+h1{font-size:56px;line-height:1.18;font-weight:800;margin:0 0 24px;letter-spacing:.01em}
+.lead{font-size:21px;line-height:1.75;max-width:32em;margin-bottom:16px}
+.jump{font-size:15.5px;color:var(--muted);margin:0 0 48px}
+.when{margin:0}
+.when h2{font-size:15px;font-weight:800;color:var(--muted);margin:0 0 10px}
+.track{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.track div{padding:14px 18px 4px 0;position:relative}
+.track div+div{padding-left:18px;border-left:1px solid var(--rule)}
+.track .w{display:block;font-weight:800;font-size:19px;color:var(--teal-deep);margin-bottom:2px}
+.track p{margin:0;font-size:16px;line-height:1.65}
+
+/* ── 各段 ── */
+.sec{padding:96px 0 0}
+.sec-h{display:flex;gap:16px;align-items:baseline;margin-bottom:18px}
+.sec-h .n{font-size:44px;line-height:1;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums;min-width:.7em}
+.sec-h h2{font-size:32px;line-height:1.3;margin:0;font-weight:800}
+.sec-lead{font-size:19px;line-height:1.75;margin-bottom:28px}
+h3{font-size:20px;line-height:1.45;margin:38px 0 10px;font-weight:800}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+
+/* 三個條件 */
+.musts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:8px 0;padding:20px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.musts h3{margin:0 0 6px;font-size:18px}
+.musts p{font-size:15.5px;line-height:1.7;margin:0}
+.musts .aside{display:block;color:var(--muted);margin-top:4px}
+.musts ul{font-size:15.5px;line-height:1.65;margin:6px 0 0;padding-left:1.1em}
+.musts li small{color:var(--muted);font-size:14px}
+
+/* 表格 */
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.6;margin:4px 0 8px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}
+thead th{font-size:13.5px;color:var(--teal);font-weight:800;border-bottom:1.5px solid var(--ink)}
+tbody th{font-weight:700;white-space:nowrap;padding-right:18px}
+
+/* 可以勾的清單 */
+.checks{list-style:none;padding:0;margin:0 0 1em}
+.checks li{margin:4px 0}
+.checks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:3px 0}
+.checks input{width:18px;height:18px;margin:.32em 0 0;flex:0 0 auto;accent-color:var(--teal);cursor:pointer}
+.checks input:checked+span{color:var(--muted)}
+.hint{font-size:14px;color:var(--muted);margin:-4px 0 10px}
+
+.callout{border-left:3px solid var(--teal);background:var(--mist);padding:14px 18px;margin:22px 0;border-radius:0 8px 8px 0}
+.callout p{margin:0 0 6px}
+.callout ul{margin:0;font-size:16px}
+
+/* 模板逐頁 */
+.group{margin-top:34px}
+.group-h{display:flex;gap:12px;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:2px}
+.group-h h3{margin:0;font-size:19px}
+.group-h .pg{font-size:13px;color:var(--muted)}
+.page{display:grid;grid-template-columns:160px 1fr;gap:18px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.page .pn{font-weight:700;line-height:1.5}
+.page .pn small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.page p{margin:0;font-size:16px;line-height:1.7}
+.page .tip{display:block;margin-top:4px;color:var(--teal-deep);font-size:14.5px}
+
+/* 對照範例 */
+.rule{margin-top:40px}
+.rule h3{margin:0 0 4px}
+.rule>p{margin-bottom:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.ex{border:1px solid var(--rule);border-radius:6px;padding:12px 14px 13px;font-size:15.5px;line-height:1.65;background:#fff}
+.ex .tag{display:block;font-size:13px;font-weight:800;margin-bottom:4px}
+.ex.no{border-color:#ecc9c5;background:var(--red-mist)}
+.ex.no .tag{color:var(--red)}
+.ex.yes .tag{color:var(--teal)}
+.ex .where{color:var(--muted);font-size:13px;display:block;margin-bottom:2px}
+
+/* 檔名產生器 */
+.namer{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin:16px 0 8px}
+.namer .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.namer label{font-size:14px;color:var(--muted)}
+.namer select,.namer input{font:inherit;font-size:16px;padding:7px 10px;border:1px solid #b9c7c3;border-radius:6px;background:#fff;color:var(--ink)}
+.namer input{width:9em}
+.namer .out{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.namer code{font-family:inherit;font-size:17px;font-weight:700;background:var(--mist);padding:6px 10px;border-radius:6px;word-break:break-all}
+.btn2{font:inherit;font-size:15px;font-weight:700;padding:7px 14px;border-radius:6px;border:1.5px solid var(--teal);background:#fff;color:var(--teal-deep);cursor:pointer}
+.btn2:hover{background:var(--mist)}
+
+/* 報告當天 */
+.day{list-style:none;padding:0;margin:8px 0 0;counter-reset:d}
+.day>li{counter-increment:d;position:relative;padding:0 0 22px 48px;margin:0}
+.day>li::before{content:counter(d);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--teal);color:var(--teal-deep);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.day>li::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;border-left:1.5px solid var(--rule)}
+.day>li:last-child::after{display:none}
+.day>li.stop::before{background:var(--teal);color:#fff}
+.day h3{margin:2px 0 4px;font-size:18px}
+.day p{margin:0;font-size:16px;line-height:1.75}
+
+/* ── 下載：畫成兩張投影片封面 ── */
+.get{padding:104px 0 24px}
+.get .sec-lead{margin-bottom:24px}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.file{display:block;text-decoration:none;color:var(--ink);border-radius:10px}
+.cover{display:block;container-type:inline-size;aspect-ratio:16/9;border:1.5px solid #b9c7c3;border-radius:6px;background:#fff;padding:13% 8% 0;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+.file:hover .cover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(29,43,40,.14);border-color:var(--teal)}
+.cover .ck{display:block;color:var(--teal);font-weight:800;font-size:11px;font-size:4cqi;line-height:1.2;margin-bottom:5%}
+.cover .ct{display:block;font-weight:800;font-size:17px;font-size:6.3cqi;line-height:1.3;margin-bottom:5%}
+.cover .ct.ph{color:#8a9a96}
+.cover .cb{display:block;color:#7f7f7f;font-size:9px;font-size:3.2cqi;line-height:1.35}
+.file .meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:12px}
+.file .meta b{font-size:18px}
+.file .meta .dlw{font-weight:700;font-size:15px;color:var(--teal-deep);white-space:nowrap}
+.file:hover .meta .dlw{text-decoration:underline}
+.file .desc{font-size:15px;color:var(--muted);margin:2px 0 0}
+.after{margin-top:30px;padding:14px 18px;background:var(--mist);border-radius:8px;font-size:16px}
+
+footer{border-top:1px solid var(--rule);margin-top:80px;padding:22px 0 40px;font-size:14px;color:var(--muted)}
+
+/* ── 手機與平板 ── */
+@media (max-width:1079px){
+  :root{--bar:52px}
+  .layout{display:block}
+  .rail{display:none}
+  main{max-width:none}
+  .topbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:20;height:52px;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .topbar .name{font-weight:800;font-size:15px}
+  .topbar button{font:inherit;font-size:14px;font-weight:700;color:var(--teal-deep);background:var(--mist);border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+  .drop{position:fixed;top:52px;left:0;right:0;z-index:19;background:#fff;border-bottom:1px solid var(--rule);padding:10px 20px 16px;box-shadow:0 10px 24px rgba(29,43,40,.12);font-size:15px}
+  .drop .toc{border-left:0}
+  .drop .toc a{padding-left:0;border-left:0}
+  body{padding-top:52px}
+  .hero{padding-top:44px}
+}
+@media (max-width:720px){
+  body{font-size:16.5px}
+  .wrap{padding:0 18px}
+  h1{font-size:40px}
+  .lead{font-size:18.5px}
+  .jump{margin-bottom:36px}
+  .track{grid-template-columns:1fr}
+  .track div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  .sec{padding-top:68px}
+  .sec-h .n{font-size:36px}
+  .sec-h h2{font-size:26px}
+  .sec-lead{font-size:17.5px}
+  .musts{grid-template-columns:1fr;gap:18px}
+  .page{grid-template-columns:1fr;gap:4px}
+  .pair{grid-template-columns:1fr;gap:10px}
+  table{font-size:15px}
+  tbody th{white-space:normal}
+  .files{grid-template-columns:1fr;gap:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- 手機上方列 -->
+<div class="topbar">
+  <span class="name">報告者準備指南</span>
+  <button type="button" id="dropBtn" aria-expanded="false" aria-controls="drop">目錄</button>
+</div>
+<nav class="drop" id="drop" hidden aria-label="目錄"></nav>
+
+<div class="wrap">
+<div class="layout">
+
+<!-- 桌機左側目錄 -->
+<aside class="rail">
+  <div class="name">報告者準備指南</div>
+  <nav id="railNav" aria-label="目錄"></nav>
+</aside>
+
+<main>
+
+<header class="hero" id="top">
+  <div class="kicker">臨床推理討論會</div>
+  <h1>報告者準備指南</h1>
+  <p class="lead">你要報告的，是一位你在急診親自接過的病人。台下不知道答案；你照當時拿到資訊的順序，一段一段給出來，讓大家推理，最後再揭曉。</p>
+  <p class="jump">公版模板和範例放在這一頁<a href="#s-get">最下面</a>，可以直接下載。</p>
+
+  <section class="when" aria-labelledby="whenTitle">
+    <h2 id="whenTitle">時程</h2>
+    <div class="track">
+      <div><span class="w">報告前 1 週</span><p>挑好 case 給主持人確認。</p></div>
+      <div><span class="w">報告前 1–3 天</span><p>把投影片寄給主持的總醫師或主治。</p></div>
+    </div>
+  </section>
+</header>
+
+<!-- ───────── 1 挑 case ───────── -->
+<section class="sec" id="s-case" data-toc="挑 case">
+  <div class="sec-h"><span class="n">1</span><h2>挑 case</h2></div>
+  <p class="sec-lead">一句話：<strong>你在急診接過最嚴重、最後有確定診斷、而且值得討論的病人。</strong></p>
+
+  <h3>三個條件</h3>
+  <div class="musts">
+    <div>
+      <h3>你親自接過的重症</h3>
+      <p>你知道當時拿到哪些資訊、怎麼想、哪裡卡住，報告時才講得出「當下」。</p>
+    </div>
+    <div>
+      <h3>最後有確定診斷</h3>
+      <p>影像、手術或內視鏡發現、病理、培養，或會診後確定的診斷。<span class="aside">（診斷不確定、後來沒有追蹤的，揭曉時會各說各話。）</span></p>
+    </div>
+    <div>
+      <h3>有討論意義</h3>
+      <p>下面四項至少符合兩項：</p>
+      <ul>
+        <li>只看檢傷，就有 2–3 個合理的診斷彼此競爭</li>
+        <li>關鍵線索在病史或理學檢查，不是一張 CT 就揭曉 <small>（有推理的需要）</small></li>
+        <li>診斷不同，處置就不同，而且有時間壓力</li>
+        <li>當時有人（包括你）想偏或差點想偏</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>常見的好題材</h3>
+  <p class="small muted">依主訴舉例，右欄是常見的「後來才知道是⋯」。</p>
+  <table>
+    <thead><tr><th>主訴</th><th>可能的好題材</th></tr></thead>
+    <tbody>
+      <tr><th>胸痛、背痛</th><td>主動脈剝離、肺栓塞、食道破裂</td></tr>
+      <tr><th>暈厥</th><td>心律不整、肺栓塞、內出血</td></tr>
+      <tr><th>頭暈</th><td>後循環中風、心律不整、貧血</td></tr>
+      <tr><th>腹痛</th><td>腸繫膜缺血、主動脈瘤破裂、子宮外孕、心肌梗塞</td></tr>
+      <tr><th>呼吸喘</th><td>心衰竭、肺栓塞、代謝性酸中毒</td></tr>
+      <tr><th>意識改變</th><td>低血糖、敗血症、藥物中毒、非抽搐性癲癇</td></tr>
+      <tr><th>頭痛</th><td>蜘蛛網膜下腔出血、一氧化碳中毒、腦靜脈栓塞</td></tr>
+    </tbody>
+  </table>
+
+  <h3>先不要選的 case</h3>
+  <table>
+    <thead><tr><th>類型</th><th>為什麼</th></tr></thead>
+    <tbody>
+      <tr><th>非常罕見的診斷</th><td>台下沒有機會想到，討論會變成猜謎</td></tr>
+      <tr><th>一個檢查就揭曉</th><td>前面的病史和理學檢查沒有鑑別價值</td></tr>
+      <tr><th>資料不完整</th><td>關鍵病史沒問、檢查沒做、沒有後續病程</td></tr>
+      <tr><th>診斷有爭議，或有醫療爭議</th><td>討論容易變成檢討個人</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">罕見診斷不是不能報：只要台下有機會從線索一步一步想到，就可以是好 case。</p>
+
+  <h3>選之前問自己</h3>
+  <p class="hint">可以直接勾選，方便自己檢查；勾選紀錄只存在你自己的手機或電腦。</p>
+  <ul class="checks">
+    <li>我能用一句話描述這位病人，而且不洩題嗎？</li>
+    <li>只看檢傷資料，台下能想到 3 個以上的鑑別診斷嗎？</li>
+    <li>病史或理學檢查裡，有沒有一個會讓排序明顯改變的線索？</li>
+    <li>最終診斷有確定的依據嗎？</li>
+    <li>我拿得到完整的資料嗎？包括病歷、ECG、影像和後續病程。</li>
+  </ul>
+  <p>有一題答「不確定」，先找主持人討論。</p>
+
+  <div class="callout">
+    <p><strong>選好之後</strong>：報告前，跟主持人確認。</p>
+    <ul>
+      <li>one-liner：年齡、性別、主訴、時間進程</li>
+      <li>最終診斷與確定的依據</li>
+      <li>你覺得最值得討論的一個地方</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───────── 2 一頁一頁填模板 ───────── -->
+<section class="sec" id="s-fill" data-toc="一頁一頁填模板">
+  <div class="sec-h"><span class="n">2</span><h2>一頁一頁填模板</h2></div>
+  <p class="sec-lead">把每一頁的【】換成你的內容。表格可以加列；需要更多頁，就複製同類型的頁面。</p>
+
+  <div class="callout">
+    <p><strong>大標題頁和停頓頁（STOP 1–4）不用改。</strong>停頓頁上的問題是給台下的；報告時停在這一頁，等主持人帶討論。</p>
+  </div>
+
+  <div class="group">
+    <div class="group-h"><h3>開始</h3><span class="pg">第 1–5 頁</span></div>
+    <div class="page"><div class="pn">使用說明<small>第 1 頁</small></div><p>給你看的提醒。<span class="tip">報告前刪除這一頁。</span></p></div>
+    <div class="page"><div class="pn">封面</div><p>年齡、性別＋主訴，不可透露診斷。<span class="tip">例：如廁後起身時暈倒的 58 歲女性</span></p></div>
+    <div class="page"><div class="pn">檢傷</div><p>年齡、性別、主訴、檢傷級數、到院生命徵象、到院方式。<span class="tip">不放任何病史。</span></p></div>
+  </div>
+
+  <div class="group">
+    <div class="group-h"><h3>病史</h3><span class="pg">第 6–9 頁</span></div>
+    <div class="page"><div class="pn">現病史</div><p>照時間順序寫：怎麼開始（突發或漸進）、性質、進程、伴隨症狀、到院前處置。右側放有鑑別價值的陰性病史，例如「無發燒、無胸痛」。<span class="tip">標題用中性的描述，例如「暈倒前後發生了什麼」。</span></p></div>
+    <div class="page"><div class="pn">過去病史、用藥與生活史</div><p>過去病史、用藥、過敏、社會史、家族史、旅遊／接觸史，六列都要填。<span class="tip">沒問就寫「沒問到」，沒有就寫「無」。</span></p></div>
+  </div>
+
+  <div class="group">
+    <div class="group-h"><h3>理學檢查</h3><span class="pg">第 10–12 頁</span></div>
+    <div class="page"><div class="pn">各系統發現</div><p>在小人圖上，每個系統寫陽性（＋）和有鑑別價值的陰性（－）發現。<span class="tip">沒做的系統就刪掉，不要寫。</span></p></div>
+  </div>
+
+  <div class="group">
+    <div class="group-h"><h3>檢驗與影像</h3><span class="pg">第 13–16 頁</span></div>
+    <div class="page"><div class="pn">初步檢查</div><p>ECG、CXR，以及有推理價值或容易混淆的抽血數據。<span class="tip">其他數據放到備用資料。</span></p></div>
+    <div class="page"><div class="pn">進階檢查</div><p>一項一頁：檢查名稱、到院後幾分鐘、去識別化的影像、發現。<span class="tip">台下點名並說明理由後才放。</span></p></div>
+  </div>
+
+  <div class="group">
+    <div class="group-h"><h3>揭曉</h3><span class="pg">第 17–22 頁</span></div>
+    <div class="page"><div class="pn">最終診斷</div><p>診斷，加上真實病程：急診後的時間、做了什麼、結果如何。</p></div>
+    <div class="page"><div class="pn">可能想偏的地方</div><p>當時直覺的解讀、應該多想一步的地方、可能的認知偏誤（例如 Anchoring）。<span class="tip">對事不對人。</span></p></div>
+    <div class="page"><div class="pn">怎麼分</div><p>最終診斷和 2–3 個最容易混淆的鑑別診斷，用關鍵字填，不寫長句。<span class="tip">「鑑別關鍵」那一列最重要。</span></p></div>
+    <div class="page"><div class="pn">Take-home</div><p>三個重點，各一句話，要能直接用在下一個病人身上。建議三點各取一類：疾病的鑑別關鍵、推理工具、要避開的思考陷阱。</p></div>
+  </div>
+
+  <div class="group">
+    <div class="group-h"><h3>備用資料</h3><span class="pg">第 23 頁之後</span></div>
+    <div class="page"><div class="pn">BACKUP 之後</div><p>完整數據、當時沒做的檢查（附原因）、提示卡（一張一個提示）。<span class="tip">台下問到，或主持人示意，才放出來。</span></p></div>
+  </div>
+</section>
+
+<!-- ───────── 3 四個原則 ───────── -->
+<section class="sec" id="s-rules" data-toc="四個原則">
+  <div class="sec-h"><span class="n">3</span><h2>四個原則</h2></div>
+  <p class="sec-lead">做完每一頁，用這四條檢查一次。例子取自「範例：肺栓塞」。</p>
+
+  <div class="rule">
+    <h3>不洩題</h3>
+    <p>標題用中性的描述，後面才會出現的資料不要提早放。</p>
+    <div class="pair">
+      <div class="ex no"><span class="tag">✗ 不要</span><span class="where">封面</span>肺栓塞一例</div>
+      <div class="ex yes"><span class="tag">✓ 這樣寫</span><span class="where">封面</span>如廁後起身時暈倒的 58 歲女性</div>
+    </div>
+    <div class="pair">
+      <div class="ex no"><span class="tag">✗ 不要</span><span class="where">檢傷頁</span>加上「3 週前右膝關節置換術」</div>
+      <div class="ex yes"><span class="tag">✓ 這樣寫</span><span class="where">檢傷頁</span>只放檢傷資料，病史留到病史頁</div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <h3>只寫事實</h3>
+    <p>病史和檢查只寫發現，不寫你的解讀。</p>
+    <div class="pair">
+      <div class="ex no"><span class="tag">✗ 不要</span><span class="where">理學檢查</span>疑似 DVT，右腳腫</div>
+      <div class="ex yes"><span class="tag">✓ 這樣寫</span><span class="where">理學檢查</span>右小腿較左側腫 3 cm，輕壓痛</div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <h3>沒有就說沒有</h3>
+    <p>沒問到、沒做的，直接講出來，不要留白，也不要自己補。</p>
+    <div class="pair">
+      <div class="ex no"><span class="tag">✗ 不要</span><span class="where">過去病史頁</span>沒問的手術史留白，或事後自己補上</div>
+      <div class="ex yes"><span class="tag">✓ 這樣寫</span><span class="where">過去病史頁</span>「手術史：沒問到」</div>
+    </div>
+    <div class="pair">
+      <div class="ex no"><span class="tag">✗ 不要</span><span class="where">台下問：「D-dimer 多少？」</span>「應該是正常的吧。」</div>
+      <div class="ex yes"><span class="tag">✓ 這樣寫</span><span class="where">台下問：「D-dimer 多少？」</span>「沒做。Wells 9 分屬於 PE likely，直接安排 CTPA。」</div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <h3>停在停頓頁</h3>
+    <p>翻到 STOP 頁就停下來，討論交給主持人。</p>
+    <div class="pair">
+      <div class="ex no"><span class="tag">✗ 不要</span><span class="where">翻到 STOP 2</span>「這時候我其實已經懷疑是肺栓塞了⋯」</div>
+      <div class="ex yes"><span class="tag">✓ 這樣寫</span><span class="where">翻到 STOP 2</span>停下來，等主持人開始帶討論</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 4 去識別化 ───────── -->
+<section class="sec" id="s-deid" data-toc="去識別化">
+  <div class="sec-h"><span class="n">4</span><h2>去識別化</h2></div>
+  <p class="sec-lead">投影片會在討論會上投影，也可能被轉傳。做完後，逐頁再看一次。</p>
+  <ul class="checks">
+    <li>刪除姓名、病歷號、身分證字號、生日。</li>
+    <li>日期改成相對時間，例如「到院後 30 分鐘」「住院第 3 天」。</li>
+    <li>ECG 與影像裁掉姓名、病歷號、日期與醫院名稱。</li>
+    <li>不寫醫院、單位與醫護人員的名字。</li>
+  </ul>
+</section>
+
+<!-- ───────── 5 對稿 ───────── -->
+<section class="sec" id="s-review" data-toc="對稿">
+  <div class="sec-h"><span class="n">5</span><h2>對稿</h2></div>
+  <p class="sec-lead">報告前 1–3 天，把投影片寄給主持的總醫師或主治。</p>
+
+  <h3>檔名</h3>
+  <p><strong>臨床推理討論_西元年月_姓名</strong>，例如 臨床推理討論_202701_王小明。在下面填好，可以直接複製。</p>
+  <div class="namer">
+    <div class="row">
+      <label for="nY">年</label><select id="nY"></select>
+      <label for="nM">月</label><select id="nM"></select>
+      <label for="nN">姓名</label><input id="nN" type="text" maxlength="12" placeholder="王小明" autocomplete="name">
+    </div>
+    <div class="out"><code id="nOut">臨床推理討論_202701_王小明</code><button type="button" class="btn2" id="nCopy">複製檔名</button><span id="nMsg" class="small muted" aria-live="polite"></span></div>
+  </div>
+
+  <h3>寄出前最後檢查</h3>
+  <ul class="checks">
+    <li>檔名照格式改好了。</li>
+    <li>封面和每一頁的標題都沒有洩題。</li>
+    <li>檢傷頁只有檢傷資料。</li>
+    <li>Take-home 三點都是一句話，能用在下一個病人身上。</li>
+    <li>所有影像都去識別化了。</li>
+    <li>第一頁「使用說明」刪掉了。</li>
+  </ul>
+</section>
+
+<!-- ───────── 6 報告當天 ───────── -->
+<section class="sec" id="s-day" data-toc="報告當天">
+  <div class="sec-h"><span class="n">6</span><h2>報告當天</h2></div>
+  <p class="sec-lead">整場約 20–30 分鐘。你的工作是照順序給資訊，在停頓頁停下來；討論由主持人帶。</p>
+  <ol class="day">
+    <li>
+      <h3>封面與檢傷</h3>
+      <p>只講主訴和檢傷資料，翻到 STOP 1 就停。</p>
+    </li>
+    <li class="stop">
+      <h3>每個停頓頁</h3>
+      <p>停下來，等主持人帶討論。台下會在手機上作答，你不用作答。先不要給提示；主持人示意時，再說出或放出你準備的提示。</p>
+    </li>
+    <li>
+      <h3>病史與理學檢查</h3>
+      <p>照投影片講事實。台下問到投影片上沒有的：病歷有記錄就照實回答，沒問到就說「沒問到」。</p>
+    </li>
+    <li>
+      <h3>檢驗與影像</h3>
+      <p>初步檢查直接放。進階檢查等台下點名，請他先說為什麼要做、預期結果是什麼，再翻頁。當時沒做的檢查，就說「沒做」和原因。</p>
+    </li>
+    <li>
+      <h3>揭曉</h3>
+      <p>STOP 4 之後，依序講最終診斷與真實病程、可能想偏的地方、怎麼分、Take-home，約 10 分鐘。</p>
+    </li>
+    <li>
+      <h3>回饋</h3>
+      <p>最後約 5 分鐘，主持人給你回饋。</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ───────── 名詞 ───────── -->
+<section class="sec" id="s-terms" data-toc="模板裡的名詞">
+  <div class="sec-h"><h2>模板裡的名詞</h2></div>
+  <table>
+    <tbody>
+      <tr><th>Sick or not sick</th><td>先判斷病人危不危急，決定處理的速度</td></tr>
+      <tr><th>Can't-miss</th><td>不一定常見，但漏掉會出事的診斷</td></tr>
+      <tr><th>DDx</th><td>鑑別診斷，依可能性排序</td></tr>
+      <tr><th>One-liner</th><td>用一句話描述病人：好發條件（如危險因子）＋關鍵特徵（如急性或慢性、突發或漸進）</td></tr>
+      <tr><th>處置與動向</th><td>要做哪些處置，以及病人接下來去哪裡：出院、留觀、住院或加護病房</td></tr>
+      <tr><th>疾病腳本</th><td>一個病典型的樣子：誰容易得、怎麼發生、會表現成什麼樣子</td></tr>
+      <tr><th>認知偏誤</th><td>常見的想偏方式。Anchoring：被第一印象綁住；Premature closure：還沒驗證就收工；Availability：被最近或印象深刻的病例帶走</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ───────── 下載 ───────── -->
+<section class="get" id="s-get" data-toc="下載模板與範例">
+  <div class="sec-h"><h2>下載</h2></div>
+  <p class="sec-lead">點封面就會下載 PowerPoint 檔。</p>
+  <div class="files">
+    <a class="file" href="downloads/臨床推理討論會_公版模板.pptx" download="臨床推理討論會_公版模板.pptx">
+      <span class="cover" aria-hidden="true">
+        <span class="ck">臨床推理討論</span>
+        <span class="ct ph">【年齡性別＋主訴，不可透露診斷】</span>
+        <span class="cb">報告者：【姓名】 ｜ 主持人：【主治醫師】 ｜ 【日期】</span>
+      </span>
+      <span class="meta"><b>公版模板</b><span class="dlw">下載 PowerPoint</span></span>
+      <p class="desc">把【】換成你的內容。約 100 KB。</p>
+    </a>
+    <a class="file" href="downloads/臨床推理討論會_範例_肺栓塞.pptx" download="臨床推理討論會_範例_肺栓塞.pptx">
+      <span class="cover" aria-hidden="true">
+        <span class="ck">臨床推理討論</span>
+        <span class="ct">如廁後起身時暈倒的 58 歲女性</span>
+        <span class="cb">報告者：PGY ○○○ ｜ 主持人：李季恆 主治醫師 ｜ 教學用虛構病例</span>
+      </span>
+      <span class="meta"><b>範例：肺栓塞</b><span class="dlw">下載 PowerPoint</span></span>
+      <p class="desc">教學用虛構病例，照公版模板填好，備忘稿也寫好了。</p>
+    </a>
+  </div>
+  <p class="after"><strong>下載後的第一步</strong>：挑好 case，報告前 1 週把 one-liner 和最終診斷傳給主持人。</p>
+</section>
+
+<footer>
+  臨床推理討論會｜報告者準備指南。有問題，請找主持的總醫師或主治。
+</footer>
+
+</main>
+</div>
+</div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const CHECKS = 'crGuideChecks.v2';
+const SECS = $$('[data-toc]');
+
+/* ── 目錄 ── */
+function tocHtml() {
+  return '<ul class="toc">' + SECS.map((s) => {
+    const n = $('.sec-h .n', s);
+    return `<li${s.id === 's-get' ? ' class="last"' : ''}><a href="#${s.id}" data-id="${s.id}"><span class="k">${n ? n.textContent : ''}</span><span>${s.dataset.toc}</span></a></li>`;
+  }).join('') + '</ul>';
+}
+$('#railNav').innerHTML = tocHtml();
+$('#drop').innerHTML = tocHtml();
+
+/* 捲動時標出目前讀到的段落 */
+let ticking = false;
+function spy() {
+  ticking = false;
+  const line = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--bar'), 10) || 0) + 140;
+  let cur = '';
+  SECS.forEach((s) => { if (s.getBoundingClientRect().top <= line) cur = s.id; });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = SECS[SECS.length - 1].id;
+  $$('.toc a').forEach((a) => a.classList.toggle('on', a.dataset.id === cur));
+}
+window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+window.addEventListener('resize', spy);
+spy();
+
+/* 手機目錄 */
+function toggleDrop(open) {
+  const d = $('#drop'), b = $('#dropBtn');
+  const want = open === undefined ? d.hidden : open;
+  d.hidden = !want;
+  b.setAttribute('aria-expanded', String(want));
+}
+$('#dropBtn').addEventListener('click', () => toggleDrop());
+$('#drop').addEventListener('click', (e) => { if (e.target.closest('a')) toggleDrop(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleDrop(false); });
+
+/* ── 可以勾的清單（只存在這台裝置） ── */
+(function checklists() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(CHECKS) || '{}') || {}; } catch (e) { saved = {}; }
+  $$('.checks').forEach((ul) => {
+    const sec = ul.closest('section');
+    $$('li', ul).forEach((li, i) => {
+      const id = `${sec ? sec.id : 'x'}-${i}`;
+      li.innerHTML = `<label><input type="checkbox" data-ck="${id}"${saved[id] ? ' checked' : ''}><span>${li.innerHTML}</span></label>`;
+    });
+  });
+  document.addEventListener('change', (e) => {
+    const ck = e.target.dataset && e.target.dataset.ck;
+    if (!ck) return;
+    saved[ck] = e.target.checked;
+    try { localStorage.setItem(CHECKS, JSON.stringify(saved)); } catch (err) { /* 無法儲存時，只在這次瀏覽有效 */ }
+  });
+})();
+
+/* ── 檔名產生器 ── */
+(function namer() {
+  const now = new Date(), y0 = now.getFullYear();
+  const next = new Date(y0, now.getMonth() + 1, 1);
+  $('#nY').innerHTML = [y0, y0 + 1].map((y) => `<option${y === next.getFullYear() ? ' selected' : ''}>${y}</option>`).join('');
+  $('#nM').innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${i === next.getMonth() ? ' selected' : ''}>${i + 1}</option>`).join('');
+  const out = () => {
+    const nm = $('#nN').value.replace(/[\s\\/:*?"<>|]/g, '') || '王小明';
+    $('#nOut').textContent = `臨床推理討論_${$('#nY').value}${String($('#nM').value).padStart(2, '0')}_${nm}`;
+    $('#nMsg').textContent = '';
+  };
+  ['#nY', '#nM', '#nN'].forEach((s) => $(s).addEventListener('input', out));
+  $('#nCopy').addEventListener('click', async () => {
+    const t = $('#nOut').textContent;
+    try { await navigator.clipboard.writeText(t); $('#nMsg').textContent = '已複製'; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents($('#nOut'));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      $('#nMsg').textContent = '已選取，按 Ctrl＋C（或長按）複製';
+    }
+  });
+  out();
+})();
+</script>
+</body>
+</html>
